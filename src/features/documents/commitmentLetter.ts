@@ -1,5 +1,5 @@
 import type { AcademicData, Guardian, Student } from '@/types/models'
-import { groupTitle, officialSchool, WATERMARK } from './reports'
+import { groupTitle, officialSchool } from './reports'
 
 /**
  * Carta compromiso sobre la corresponsabilidad (texto oficial del ciclo).
@@ -67,8 +67,6 @@ html, body { margin: 0; } body { font-family: 'Open Sans', 'Segoe UI', Calibri, 
 @page { size: letter portrait; margin: 0; }
 .page { position: relative; overflow: hidden; width: 215.9mm; height: 279.4mm; margin: 14px auto; background: #fff; box-shadow: 0 4px 18px rgb(0 0 0 / .35); }
 @media print { body { background: #fff; } .page { margin: 0; box-shadow: none; break-after: page; } .page:last-child { break-after: auto; } }
-.wm { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; pointer-events: none; z-index: 10; }
-.wm span { transform: rotate(-52deg); font: 900 130pt Arial, sans-serif; letter-spacing: 10pt; color: rgb(190 30 45 / .14); border: 6pt solid rgb(190 30 45 / .14); border-radius: 16pt; padding: 0 22pt; }
 .head { position: absolute; top: 9mm; left: 18mm; right: 22mm; display: flex; justify-content: space-between; align-items: center; }
 .head img { height: 17mm; }
 .head p { margin: 0; text-align: right; font: 700 7.6pt Montserrat, Arial, sans-serif; line-height: 1.3; }
@@ -172,11 +170,10 @@ function pagesContent(letter: CommitmentLetter, options: LetterOptions) {
 }
 
 export function commitmentLetterHtml(letter: CommitmentLetter, options: LetterOptions) {
-  const wm = WATERMARK ? `<div class="wm" aria-hidden="true"><span>${esc(WATERMARK)}</span></div>` : ''
   const frame = `
     <header class="head"><img src="${asset('/img/documentos/sep-bcs.png')}" alt=""><p>GOBIERNO DEL ESTADO DE BAJA CALIFORNIA SUR<br>SECRETARÍA DE EDUCACIÓN PÚBLICA<br>EDUCACIÓN BÁSICA<br><span>DIRECCIÓN DE PRIMARIA</span></p></header>
     <aside class="side"><img src="${asset('/img/documentos/escudo-escuela.png')}" alt=""><b>ESCUELA PRIMARIA</b><b>PROFR. HUGO CÉSAR<br>PIÑEDA CHACÓN</b><b>TURNO MATUTINO</b><b>C.C.T.: ${esc(officialSchool.cct)}</b><b>pinedachacontm@<br>hotmail.com</b><b>${esc(officialSchool.zone)}A. ZONA ESCOLAR</b></aside>
     <footer class="foot"><div>Del mesón entre Antonio Wilson González y camino del triunfo, fraccionamiento Camino Real.<br>Mpio. De La Paz, Baja California Sur. C.P. 23088</div><img src="${asset('/img/documentos/50-aniversario.png')}" alt=""></footer>`
-  const pages = pagesContent(letter, options).map((content) => `<section class="page">${wm}${frame}<div class="body">${content}</div></section>`)
+  const pages = pagesContent(letter, options).map((content) => `<section class="page">${frame}<div class="body">${content}</div></section>`)
   return `<!doctype html><html lang="es"><head><meta charset="utf-8"><title>Carta compromiso</title><style>${css.replace('%ORLA%', asset('/img/documentos/orla.png'))}</style></head><body>${pages.join('')}</body></html>`
 }

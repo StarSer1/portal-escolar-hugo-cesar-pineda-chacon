@@ -5,7 +5,7 @@ import { groupName, today } from '@/features/academic/components/AcademicUI'
 import { Alert, EmptyState } from '@/shared/ui/Feedback'
 import { Field } from '@/shared/ui/Field'
 import { buildCommitmentLetter, commitmentLetterHtml } from '../commitmentLetter'
-import { groupStudents, sortGroups, WATERMARK } from '../reports'
+import { groupStudents, sortGroups } from '../reports'
 import { DEFAULT_DIRECTOR, DIRECTOR_KEY, useRemembered } from '../preferences'
 import { PrintPreview, YearAndGroup } from './DocumentPreview'
 
@@ -53,7 +53,7 @@ export function CommitmentLetterTab({ yearId, setYearId }: { yearId: string; set
         </ul>}
       {missingPhones.length > 0 && <Alert tone="info">Sin teléfono registrado: {missingPhones.map((guardian) => guardian.name).join(', ')}. Esa línea quedará en blanco para llenarse a mano.</Alert>}
     </section>}
-    {WATERMARK && letter && <Alert tone="info">La carta se genera con la marca de agua «{WATERMARK}» mientras el sistema está en etapa de prueba. La firma del director y la del tutor se hacen a mano.</Alert>}
+    {letter && <Alert tone="info">La firma del director y la del tutor se hacen a mano.</Alert>}
     {!group ? <section className="card"><EmptyState icon="file" title="Elige el grupo del alumno">Selecciona ciclo y grupo; después elige al alumno.</EmptyState></section>
       : !students.length ? <section className="card"><EmptyState icon="students" title="Sin alumnos inscritos">Este grupo no tiene inscripciones activas.</EmptyState></section>
         : !letter ? <section className="card"><EmptyState icon="student" title="Elige un alumno">La carta se genera en cuanto eliges al alumno de {groupName(group)}.</EmptyState></section>

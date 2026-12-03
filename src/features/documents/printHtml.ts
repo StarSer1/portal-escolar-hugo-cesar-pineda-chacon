@@ -23,7 +23,7 @@ body { font-family: Arial, Helvetica, sans-serif; color: #1f2328; background: #5
 .page { position: relative; overflow: hidden; background: #fff; margin: 14px auto; box-shadow: 0 4px 18px rgb(0 0 0 / .35); }
 @media print { body { background: #fff; } .page { margin: 0; box-shadow: none; break-after: page; } .page:last-child { break-after: auto; } }
 .wm { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; pointer-events: none; z-index: 10; }
-.wm span { transform: rotate(-32deg); font-size: 150pt; font-weight: 900; letter-spacing: 12pt; color: rgb(190 30 45 / .17); border: 7pt solid rgb(190 30 45 / .17); border-radius: 18pt; padding: 0 26pt; white-space: nowrap; }
+.wm span { transform: rotate(-32deg); font-size: 72pt; font-weight: 900; letter-spacing: 6pt; color: rgb(190 30 45 / .17); border: 5pt solid rgb(190 30 45 / .17); border-radius: 14pt; padding: 0 18pt; white-space: nowrap; }
 table { border-collapse: collapse; width: 100%; }
 th, td { border: .6pt solid #333; padding: 1pt 3pt; }
 .gold { background: #ddc48f; font-weight: 700; text-align: center; }

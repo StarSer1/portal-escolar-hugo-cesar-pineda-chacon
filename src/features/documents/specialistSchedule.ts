@@ -1,4 +1,4 @@
-import { officialSchool, WATERMARK } from './reports'
+import { officialSchool } from './reports'
 
 /**
  * Horarios de docentes especialistas (Inglés, Educación Física y Artes).
@@ -117,8 +117,6 @@ html, body { margin: 0; } body { font-family: Calibri, Carlito, Arial, sans-seri
 @page { size: letter landscape; margin: 0; }
 .page { position: relative; overflow: hidden; width: 279.4mm; height: 215.9mm; padding: 10mm 12mm; margin: 14px auto; background: #fff; box-shadow: 0 4px 18px rgb(0 0 0 / .35); display: flex; flex-direction: column; }
 @media print { body { background: #fff; } .page { margin: 0; box-shadow: none; break-after: page; } .page:last-child { break-after: auto; } }
-.wm { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; pointer-events: none; z-index: 10; }
-.wm span { transform: rotate(-28deg); font: 900 150pt Arial, sans-serif; letter-spacing: 12pt; color: rgb(190 30 45 / .15); border: 7pt solid rgb(190 30 45 / .15); border-radius: 18pt; padding: 0 26pt; }
 .head { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; }
 .head .sep { height: 15mm; } .head .school { height: 22mm; justify-self: end; margin-right: 10mm; }
 .head p { margin: 0; text-align: center; font-weight: 700; font-size: 11pt; line-height: 1.35; }
@@ -139,8 +137,7 @@ function header() {
 }
 
 function page(blocks: string[], schedules: SpecialistSchedules) {
-  const wm = WATERMARK ? `<div class="wm" aria-hidden="true"><span>${esc(WATERMARK)}</span></div>` : ''
-  return `<section class="page">${wm}${header()}<div class="grid">${blocks.join('')}</div>
+  return `<section class="page">${header()}<div class="grid">${blocks.join('')}</div>
   <div class="sign"><i></i>${esc(schedules.signerName)}<br>${esc(schedules.signerRole)}</div></section>`
 }
 

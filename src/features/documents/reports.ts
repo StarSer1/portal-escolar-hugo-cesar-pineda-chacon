@@ -10,8 +10,8 @@ export const officialSchool = {
   place: 'La Paz, B.C.S.',
 }
 
-/** Marca de agua de los documentos generados mientras el sistema está en prueba. */
-export const WATERMARK = 'PRUEBA'
+/** Marca de agua de las boletas y listados de inscripción mientras el sistema es provisional. */
+export const WATERMARK = 'PROVISIONAL'
 
 export const shiftLabel = (shift: string) => shift === 'vespertino' ? 'Vespertino' : 'Matutino'
 export const shiftCode = (shift: string) => shift === 'vespertino' ? 'TV' : 'TM'

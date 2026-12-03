@@ -19,7 +19,7 @@ Las listas se alimentan de Firestore. Si un selector está vacío, primero hay q
 
 ## Documentos oficiales
 
-La sección **Documentos oficiales** del panel solo está disponible para la dirección (perfil `admin`). Genera los documentos a partir de la información registrada. Mientras el sistema esté en prueba, cada documento lleva una marca de agua grande «PRUEBA»; se controla con la constante `WATERMARK` de `src/features/documents/reports.ts`.
+La sección **Documentos oficiales** del panel solo está disponible para la dirección (perfil `admin`). Genera los documentos a partir de la información registrada. Mientras el sistema sea provisional, las boletas y los listados de inscripción llevan la marca de agua «PROVISIONAL» (la carta compromiso y los horarios de especialistas no la llevan); se controla con la constante `WATERMARK` de `src/features/documents/reports.ts`.
 
 - **Boleta de evaluación** (formato SEP con campos formativos), en hoja carta horizontal o vertical. Se genera para un alumno o para todo el grupo, una boleta por hoja, y se imprime o se guarda como PDF desde la vista previa.
   - Cada materia pertenece a un campo formativo: Lenguajes; Saberes y Pensamiento Científico; Ética, Naturaleza y Sociedades; o De lo Humano y lo Comunitario. Se asigna en *Organización escolar → Materias*. Si no se elige, se sugiere según el nombre: Español, Inglés y Artes van a Lenguajes; Matemáticas y Ciencias, a Saberes; Historia, Geografía y Formación Cívica, a Ética; Educación Física, a De lo Humano. La página avisa qué materias quedan fuera.

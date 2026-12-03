@@ -31,8 +31,8 @@ function addHeader(sheet: Worksheet, logos: Logos, lastCol: number) {
   sheet.getCell(3, textCol).font = font({ bold: true, color: { argb: 'FF153D63' } })
   sheet.getCell(4, textCol).value = { richText: [{ text: 'C.C.T.: ', font: font() }, { text: officialSchool.cct, font: font({ bold: true }) }] }
   if (WATERMARK) {
-    sheet.headerFooter.oddHeader = `&C&"Arial,Bold"&16&KBE1E2D${WATERMARK} — DOCUMENTO DE PRUEBA`
-    sheet.getCell(5, textCol).value = `${WATERMARK} — documento de prueba`
+    sheet.headerFooter.oddHeader = `&C&"Arial,Bold"&16&KBE1E2DDOCUMENTO ${WATERMARK}`
+    sheet.getCell(5, textCol).value = `Documento ${WATERMARK.toLowerCase()}`
     sheet.getCell(5, textCol).font = font({ bold: true, color: { argb: 'FFBE1E2D' } })
   }
 }

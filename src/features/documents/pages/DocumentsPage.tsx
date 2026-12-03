@@ -68,7 +68,7 @@ function ReportCardsTab({ yearId, setYearId }: { yearId: string; setYearId: (id:
         </Field>
       </div>
     </section>
-    {WATERMARK && <Alert tone="info">Las boletas se generan con la marca de agua «{WATERMARK}» mientras el sistema está en etapa de prueba. Asistencias, folio y lengua indígena quedan en blanco para llenarse a mano.</Alert>}
+    {WATERMARK && <Alert tone="info">Las boletas se generan con la marca de agua «{WATERMARK}» mientras el sistema está en etapa provisional. Asistencias, folio y lengua indígena quedan en blanco para llenarse a mano.</Alert>}
     {error && <Alert tone="error" role="alert">No se pudieron consultar las calificaciones: {error}</Alert>}
     {loading && <p className="text-muted" role="status">Consultando las calificaciones del ciclo…</p>}
     {year && periods.length < 3 && <Alert tone="warning">El ciclo tiene {periods.length} de 3 periodos de evaluación registrados. Los periodos faltantes aparecen vacíos.</Alert>}
